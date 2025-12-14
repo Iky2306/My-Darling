@@ -44,17 +44,9 @@ $nasabahUsers = User::where('role', 'nasabah')
     ->get();
 
 // ✅ Tambahkan ini
-    // ✅ ambil daftar RT & RW unik
-    $rt_list = User::whereNotNull('rt')
-    ->where('rt', '!=', '')
-    ->distinct()
-    ->orderBy('rt')
-    ->pluck('rt');
-    $rw_list = User::whereNotNull('rw')
-    ->where('rw', '!=', '')
-    ->distinct()
-    ->orderBy('rw')
-    ->pluck('rw');
+    // ✅ ambil daftar RT & RW (static)
+    $rt_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 18));
+    $rw_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 4));
 
 // ✅ kirim ke blade
 return view('pages.admin.tarik-saldo', compact(

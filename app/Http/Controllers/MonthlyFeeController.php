@@ -36,6 +36,20 @@ class MonthlyFeeController extends Controller
             }
         }
 
+        if ($request->has('rt') && $request->rt != '') {
+            $rt = $request->rt;
+            $query->whereHas('user', function($q) use ($rt) {
+                $q->where('rt', $rt);
+            });
+        }
+
+        if ($request->has('rw') && $request->rw != '') {
+            $rw = $request->rw;
+            $query->whereHas('user', function($q) use ($rw) {
+                $q->where('rw', $rw);
+            });
+        }
+
         $monthlyFees = $query->orderBy('payment_date', 'desc')
                             ->orderBy('updated_at', 'desc')
                             ->paginate(10)
@@ -46,7 +60,10 @@ class MonthlyFeeController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('pages.admin.iuran', compact('monthlyFees', 'nasabahUsers'));
+        $rt_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 18));
+        $rw_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 4));
+
+        return view('pages.admin.iuran', compact('monthlyFees', 'nasabahUsers', 'rt_list', 'rw_list'));
     }
 
     public function petugasIndex(Request $request)
@@ -73,6 +90,20 @@ class MonthlyFeeController extends Controller
             }
         }
 
+        if ($request->has('rt') && $request->rt != '') {
+            $rt = $request->rt;
+            $query->whereHas('user', function($q) use ($rt) {
+                $q->where('rt', $rt);
+            });
+        }
+
+        if ($request->has('rw') && $request->rw != '') {
+            $rw = $request->rw;
+            $query->whereHas('user', function($q) use ($rw) {
+                $q->where('rw', $rw);
+            });
+        }
+
         $monthlyFees = $query->orderBy('payment_date', 'desc')
                             ->orderBy('updated_at', 'desc')
                             ->paginate(10)
@@ -83,7 +114,10 @@ class MonthlyFeeController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('pages.petugas.iuran', compact('monthlyFees', 'nasabahUsers'));
+        $rt_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 18));
+        $rw_list = array_map(function($n) { return sprintf('%02d', $n); }, range(1, 4));
+
+        return view('pages.petugas.iuran', compact('monthlyFees', 'nasabahUsers', 'rt_list', 'rw_list'));
     }
 
     public function nasabahIndex(Request $request)

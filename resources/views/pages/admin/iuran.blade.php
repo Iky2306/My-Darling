@@ -59,8 +59,9 @@
 
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
             <form action="{{ route('iuran') }}" method="GET">
-                <div class="flex flex-col md:flex-row md:justify-between gap-4 mb-6">
-                    <div class="w-full md:w-1/2">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+                    {{-- Search --}}
+                    <div class="md:col-span-4">
                         <label for="search"
                             class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cari Nasabah</label>
                         <div class="relative">
@@ -72,20 +73,46 @@
                                 placeholder="Masukkan nama" value="{{ request('search') }}">
                         </div>
                     </div>
-                    <div class="w-full md:w-1/2 flex flex-col md:flex-row md:justify-end gap-4">
-                        <div class="w-full md:w-2/3">
-                            <label for="month"
-                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bulan</label>
-                            <input type="month" name="month" id="month"
-                                class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg p-2.5 w-full"
-                                value="{{ request('month', date('Y-m')) }}">
-                        </div>
-                        <div class="flex items-end">
-                            <button type="submit"
-                                class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors">
-                                <i data-feather="filter" class="h-4 w-4 inline-block mr-1"></i> Filter
-                            </button>
-                        </div>
+
+                    {{-- RT --}}
+                    <div class="md:col-span-2">
+                        <label for="rt" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">RT</label>
+                        <select name="rt" id="rt"
+                            class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg p-2.5 w-full">
+                            <option value="">Semua RT</option>
+                            @foreach($rt_list as $rt_item)
+                                <option value="{{ $rt_item }}" {{ request('rt') == $rt_item ? 'selected' : '' }}>{{ $rt_item }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- RW --}}
+                    <div class="md:col-span-2">
+                        <label for="rw" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">RW</label>
+                        <select name="rw" id="rw"
+                            class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg p-2.5 w-full">
+                            <option value="">Semua RW</option>
+                            @foreach($rw_list as $rw_item)
+                                <option value="{{ $rw_item }}" {{ request('rw') == $rw_item ? 'selected' : '' }}>{{ $rw_item }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Bulan --}}
+                    <div class="md:col-span-2">
+                        <label for="month"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bulan</label>
+                        <input type="month" name="month" id="month"
+                            class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm rounded-lg p-2.5 w-full"
+                            value="{{ request('month', date('Y-m')) }}">
+                    </div>
+
+                    {{-- Button --}}
+                    <div class="md:col-span-2 flex items-end">
+                        <button type="submit"
+                            class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors">
+                            <i data-feather="filter" class="h-4 w-4 inline-block mr-1"></i> Filter
+                        </button>
                     </div>
                 </div>
             </form>

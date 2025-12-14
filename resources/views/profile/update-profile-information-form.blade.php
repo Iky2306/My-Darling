@@ -97,16 +97,28 @@
         {{-- RT --}}
         <div class="col-span-6 sm:col-span-4">
             <x-label for="rt" value="{{ __('RT') }}" />
-            <x-input id="rt" type="text" class="mt-1 block w-full"
-                wire:model.live="state.rt" autocomplete="rt" />
+            <select id="rt"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-indigo-600 dark:focus:ring-indigo-600"
+                wire:model.live="state.rt" autocomplete="rt">
+                <option value="" disabled selected>Pilih RT</option>
+                @foreach(range(1, 18) as $i)
+                    <option value="{{ sprintf('%02d', $i) }}">{{ sprintf('%02d', $i) }}</option>
+                @endforeach
+            </select>
             <x-input-error for="rt" class="mt-2" />
         </div>
 
         {{-- RW --}}
         <div class="col-span-6 sm:col-span-4">
             <x-label for="rw" value="{{ __('RW') }}" />
-            <x-input id="rw" type="text" class="mt-1 block w-full"
-                wire:model.live="state.rw" autocomplete="rw" />
+            <select id="rw"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-indigo-600 dark:focus:ring-indigo-600"
+                wire:model.live="state.rw" autocomplete="rw">
+                <option value="" disabled selected>Pilih RW</option>
+                @foreach(range(1, 4) as $i)
+                    <option value="{{ sprintf('%02d', $i) }}">{{ sprintf('%02d', $i) }}</option>
+                @endforeach
+            </select>
             <x-input-error for="rw" class="mt-2" />
         </div>
 

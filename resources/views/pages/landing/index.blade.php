@@ -90,6 +90,10 @@
                         class="bg-secondary hover:bg-dark-green rounded-lg px-8 py-3 text-center font-bold text-white transition duration-300">
                         Cara Kerja
                     </a>
+                     <a href="#"
+                        class="bg-primary hover:bg-primary-700 rounded-lg px-8 py-3 text-center font-bold text-white transition duration-300">
+                        Download Aplikasi
+                    </a>
                 </div>
             </div>
         </div>

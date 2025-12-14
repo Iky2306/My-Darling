@@ -18,8 +18,8 @@
                 const sundayDate = this.getNearestSunday();
                 const userAddress = '{{ Auth::user()->alamat }}';
                 const userName = '{{ Auth::user()->name }}';
-                const rt = '{{ Auth::user()->rt }}';
-                const rw = '{{ Auth::user()->rw }}';
+                const rt = '{{ sprintf('%02d', Auth::user()->rt) }}';
+                const rw = '{{ sprintf('%02d', Auth::user()->rw) }}';
                 const message = `Halo, saya ${userName} ingin memberitahukan bahwa ada barang rongsok yang bisa diambil pada hari Minggu tanggal ${sundayDate}.\n\nRT/RW: ${rt}/${rw}\nAlamat pengambilan: ${userAddress}\n\nTerima kasih.`;
                 const encodedMessage = encodeURIComponent(message);
                 const phoneNumber = '{{ env('PETUGAS_WHATSAPP_NUMBER', '6289501704484') }}';
@@ -186,7 +186,7 @@
                                 RT/RW
                             </h3>
                                 <p class="text-sm text-gray-600 dark:text-gray-300">
-                                    {{ Auth::user()->rt }}/{{ Auth::user()->rw }}
+                                    {{ sprintf('%02d', Auth::user()->rt) }}/{{ sprintf('%02d', Auth::user()->rw) }}
                                 </p>
                         </div>
                         <div class="bg-white/70 dark:bg-gray-800/70 rounded-xl p-4 mb-4 backdrop-blur-sm relative z-10 shadow-sm border border-green-50 dark:border-gray-700">
@@ -285,4 +285,15 @@
 
         </div>
     </div>
+    <script>
+        window.addEventListener("pageshow", function(event) {
+            var historyTraversal = event.persisted ||
+                (typeof window.performance != "undefined" &&
+                    window.performance.navigation.type === 2);
+            if (historyTraversal) {
+                // Handle page restore.
+                window.location.reload();
+            }
+        });
+    </script>
 </x-app-layout>

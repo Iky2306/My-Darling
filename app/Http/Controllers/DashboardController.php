@@ -8,6 +8,7 @@ use App\Models\Deposit;
 use App\Models\Balance;
 use App\Models\MonthlyFee;
 use App\Models\Withdrawal;
+use App\Models\WasteType;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -43,12 +44,14 @@ class DashboardController extends Controller
                     'totalIuran',
                 ));
             } elseif ($user->role === 'nasabah') {
+                $wasteTypes = WasteType::where('status', 'active')->orderBy('name')->paginate(6);
                 return view('pages.nasabah.dashboard', compact(
                     'totalSaldoUser',
                     'statusAkun',
                     'totalSetoranUser',
                     'totalPenarikanUser',
-                    'user'
+                    'user',
+                    'wasteTypes'
                 ));
             }
         }

@@ -117,13 +117,58 @@
                         </div>
                     </div>
                 </div>
+
+                {{-- ✅ SECTION INFO HARGA --}}
+                <div class="mt-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100 flex items-center">
+                            <i data-feather="tag" class="w-5 h-5 mr-2 text-blue-500"></i>
+                            Info Harga Sampah Terkini
+                        </h2>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-full">
+                            Update: {{ date('d M Y') }}
+                        </span>
+                    </div>
+                
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        @foreach($wasteTypes as $type)
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow group">
+                            <div class="h-32 bg-gray-100 dark:bg-gray-700 relative overflow-hidden">
+                                @if($type->image_url)
+                                    <img src="{{ $type->image_url }}" alt="{{ $type->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                @else
+                                    <div class="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
+                                        <i data-feather="image" class="w-8 h-8"></i>
+                                    </div>
+                                @endif
+                                <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-lg shadow-sm">
+                                    {{ $type->status === 'active' ? 'Tersedia' : 'Kosong' }}
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1 truncate" title="{{ $type->name }}">{{ $type->name }}</h3>
+                                <p class="text-orange-500 font-bold text-lg">Rp {{ number_format($type->price_per_kg, 0, ',', '.') }} <span class="text-gray-400 text-xs font-normal">/kg</span></p>
+                                
+                                @if($type->description)
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 line-clamp-2" title="{{ $type->description }}">
+                                    {{ $type->description }}
+                                </p>
+                                @endif
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                    <div class="mt-4 overflow-x-auto pb-2">
+                        {{ $wasteTypes->onEachSide(0)->links() }}
+                    </div>
+                </div>
             </div>
             @if($user->status === 'active')
-                <div class="col-span-12 lg:col-span-4">
+                <div class="col-span-12 lg:col-span-4 sticky top-6 self-start">
                     <div @click="sendWhatsAppNotification()"
                         class="bg-gradient-to-br from-green-50 to-emerald-100 dark:from-gray-800 dark:to-gray-700
                         shadow-lg rounded-xl p-6 hover:shadow-xl cursor-pointer
-                        transition-all duration-200 transform hover:-translate-y-1 h-full flex flex-col
+                        transition-all duration-200 transform hover:-translate-y-1 flex flex-col
                         border border-green-100 dark:border-green-900/30 overflow-hidden relative">
 
                         <div

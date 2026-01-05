@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 13, 2025 at 07:58 PM
+-- Generation Time: Jan 04, 2026 at 09:43 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.2.29
 
@@ -34,6 +34,13 @@ CREATE TABLE `balances` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `balances`
+--
+
+INSERT INTO `balances` (`id`, `user_id`, `amount`, `created_at`, `updated_at`) VALUES
+(14, 'N141225001', '9500.00', '2025-12-14 00:17:48', '2025-12-14 00:17:48');
 
 -- --------------------------------------------------------
 
@@ -402,6 +409,13 @@ CREATE TABLE `deposits` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `deposits`
+--
+
+INSERT INTO `deposits` (`id`, `user_id`, `waste_type_id`, `receiver_id`, `deposit_date`, `weight_kg`, `price_per_kg`, `total_amount`, `notes`, `created_at`, `updated_at`) VALUES
+(48, 'N141225001', 39, 'A221025001', '2025-12-14', '1.00', '9500.00', '9500.00', NULL, '2025-12-14 00:17:48', '2025-12-14 00:17:48');
+
 -- --------------------------------------------------------
 
 --
@@ -474,6 +488,13 @@ CREATE TABLE `monthly_fees` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `monthly_fees`
+--
+
+INSERT INTO `monthly_fees` (`id`, `user_id`, `receiver_id`, `payment_date`, `amount`, `payment_method`, `status`, `proof_image`, `notes`, `rejection_reason`, `created_at`, `updated_at`) VALUES
+(24, 'N141225001', 'A221025001', '2025-12-14', '2000.00', 'transfer', 'paid', 'monthly-fees/LQAPk1nEgK23cRLHLgCClcuMsQpi3zXxfzW4dZiN.jpg', NULL, NULL, '2025-12-14 00:39:51', '2025-12-14 00:40:05');
+
 -- --------------------------------------------------------
 
 --
@@ -533,7 +554,10 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('6Vm054HJs270LZ0sf2LBnRirrqvsp9grdmkR1FM1', 'A221025001', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiVW5uVnZkVm03TDM2Z255ODdlQWRpbDRYN1dvdndVMEwzWXVCeUdvSiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sYW5kaW5nIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO3M6MTA6IkEyMjEwMjUwMDEiO30=', 1765655854);
+('a5q4Ux2CN3qMLlqyCKMAFVlRpiuCX8HfIS5THs9Q', 'N141225001', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoidDBDQXZtQXhQTUFkMTZjU3pCU0tMUkxRTWlFTG9KMjhYTkZFc1JVTiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9uYXNhYmFoL2Rhc2hib2FyZC9pdXJhbiI7fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtzOjEwOiJOMTQxMjI1MDAxIjtzOjIxOiJwYXNzd29yZF9oYXNoX3NhbmN0dW0iO3M6NjA6IiQyeSQxMiRVS1lDMWkyQjlrTkRBSlB0MnpqWU4uQUJOVFd1eWdxZjhPZi9RUjVDcTlNVlRYNTl1Y3d0VyI7fQ==', 1765698015),
+('QpDeCqBC71g1dt76S0a0FzPyVfUqndqCefgtS8I9', 'N141225001', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoibFlTOVg0aXRBblU4dWxNVGYxeWVUQXRiUXFZZlpMdVRGdzVXcGNmMyI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czozOToiaHR0cDovLzEyNy4wLjAuMTo4MDAwL25hc2FiYWgvZGFzaGJvYXJkIjt9czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9uYXNhYmFoL2Rhc2hib2FyZCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtzOjEwOiJOMTQxMjI1MDAxIjt9', 1765707856),
+('Qulxe6m8ys3zn0fUmgATcBI7k4M0ClhgmLWguSRf', NULL, '127.0.0.1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoidjJ1S2Z3SHdGY3h0dW14RHhZY1hQV2haSHdsblRNY3dxbWJOU0sybiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sYW5kaW5nIjt9fQ==', 1767034420),
+('yJ7p2yqAm4NiOBrzUJBjesAtXwmFrDZiRrBj83c2', 'A221025001', '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoialRwVm00c201cGVIbThOajBNcFdPazZrSDNZSnJNekF3RllnMHVhUyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9kYXNoYm9hcmQvaXVyYW4iO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7czoxMDoiQTIyMTAyNTAwMSI7fQ==', 1765698009);
 
 -- --------------------------------------------------------
 
@@ -553,6 +577,13 @@ CREATE TABLE `transactions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `transactions`
+--
+
+INSERT INTO `transactions` (`id`, `user_id`, `transactionable_type`, `transactionable_id`, `amount`, `type`, `balance_after`, `description`, `created_at`, `updated_at`) VALUES
+(68, 'N141225001', 'App\\Models\\Deposit', 48, '9500.00', 'credit', '9500.00', 'Setoran sampah pada 14-12-2025', '2025-12-14 00:17:48', '2025-12-14 00:17:48');
 
 -- --------------------------------------------------------
 
@@ -589,7 +620,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `no_hp`, `alamat`, `rt`, `rw`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `role`, `status`, `saldo`, `remember_token`, `current_team_id`, `profile_photo_path`, `created_at`, `updated_at`) VALUES
-('A221025001', 'Admin', 'admin', NULL, NULL, NULL, NULL, 'admin@gmail.com', NULL, '$2y$12$7W/Saaef.Xe.XMH7JGcsgeI56aB/m1iaeS/fvXmSt/X2L8m1H48p.', NULL, NULL, NULL, 'admin', 'active', '0.00', NULL, NULL, NULL, '2025-10-22 00:36:46', '2025-10-22 00:36:46');
+('A221025001', 'Admin', 'admin', NULL, NULL, NULL, NULL, 'admin@gmail.com', NULL, '$2y$12$7W/Saaef.Xe.XMH7JGcsgeI56aB/m1iaeS/fvXmSt/X2L8m1H48p.', NULL, NULL, NULL, 'admin', 'active', '0.00', NULL, NULL, NULL, '2025-10-22 00:36:46', '2025-10-22 00:36:46'),
+('N141225001', 'nasabah', 'nasabah', '089501704484', 'kp. kebon', '08', '04', 'ikymercedes@gmail.com', NULL, '$2y$12$UKYC1i2B9kNDAJPt2zjYN.ABNTWuygqf8Of/QR5Cq9MVTX59ucwtW', NULL, NULL, NULL, 'nasabah', 'active', '0.00', NULL, NULL, NULL, '2025-12-14 00:07:08', '2025-12-14 00:38:04'),
+('P141225002', 'petugas', 'petugas', NULL, NULL, '', '', NULL, NULL, '$2y$12$LnUNEfvs62cl8FdKYjo3au0Sn6cMnV0ECaWmqtTYeJLP8EI9RzRlq', NULL, NULL, NULL, 'petugas', 'active', '0.00', NULL, NULL, NULL, '2025-12-14 00:21:28', '2025-12-14 00:21:28');
 
 -- --------------------------------------------------------
 
@@ -830,7 +863,7 @@ ALTER TABLE `withdrawal_items`
 -- AUTO_INCREMENT for table `balances`
 --
 ALTER TABLE `balances`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `datafeeds`
@@ -842,7 +875,7 @@ ALTER TABLE `datafeeds`
 -- AUTO_INCREMENT for table `deposits`
 --
 ALTER TABLE `deposits`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -860,7 +893,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `monthly_fees`
 --
 ALTER TABLE `monthly_fees`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
@@ -872,7 +905,7 @@ ALTER TABLE `personal_access_tokens`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- AUTO_INCREMENT for table `waste_types`
